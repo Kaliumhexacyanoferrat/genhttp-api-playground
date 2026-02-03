@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\API\GenHTTP.Api.csproj" />
+    <ProjectReference Include="..\Engine\GenHTTP.Engine.csproj" />
+  </ItemGroup>
+</Project>
