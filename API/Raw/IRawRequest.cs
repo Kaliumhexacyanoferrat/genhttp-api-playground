@@ -3,13 +3,13 @@
 public interface IRawRequest
 {
 
-    ReadOnlySpan<byte> Method { get; }
+    ReadOnlyMemory<byte> Method { get; }
 
-    ReadOnlySpan<byte> Path { get; }
+    ReadOnlyMemory<byte> Path { get; }
 
-    ReadOnlySpan<byte> Query { get; }
+    ReadOnlyMemory<byte> Query { get; }
 
-    ReadOnlySpan<byte> Version { get; }
+    ReadOnlyMemory<byte> Version { get; }
 
     IRawHeaderCollection Headers { get; }
 
