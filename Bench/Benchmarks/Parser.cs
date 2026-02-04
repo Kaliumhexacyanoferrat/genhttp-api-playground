@@ -10,7 +10,7 @@ namespace GenHTTP.Bench.Benchmarks;
 [MemoryDiagnoser]
 public class Parser
 {
-    private readonly RawRequest _into = new();
+    private readonly Request _into = new();
 
     private readonly ReadOnlySequence<byte> _buffer = new("GET / HTTP/1.1\r\nHost: test\r\n\r\n"u8.ToArray());
 

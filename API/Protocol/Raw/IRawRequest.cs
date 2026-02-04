@@ -1,4 +1,4 @@
-﻿namespace GenHTTP.Api.Raw;
+﻿namespace GenHTTP.Api.Protocol.Raw;
 
 public interface IRawRequest
 {
@@ -7,10 +7,10 @@ public interface IRawRequest
 
     ReadOnlyMemory<byte> Path { get; }
 
-    IKeyValueList Query { get; }
+    IRawKeyValueList Query { get; }
 
     ReadOnlyMemory<byte> Version { get; }
 
-    IKeyValueList Headers { get; }
+    IRawKeyValueList Headers { get; }
 
 }

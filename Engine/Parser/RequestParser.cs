@@ -11,7 +11,7 @@ public static class RequestParser
 
     public static async Task<SequencePosition?> TryParseAsync(
         PipeReader reader,
-        RawRequest into,
+        Request into,
         CancellationToken ct = default)
     {
         while (true)
@@ -33,7 +33,7 @@ public static class RequestParser
 
     public static bool TryParse(
         ReadOnlySequence<byte> buffer,
-        RawRequest into,
+        Request into,
         out SequencePosition consumed)
     {
         consumed = buffer.Start;
@@ -72,8 +72,8 @@ public static class RequestParser
         }
 
         var queryPairs = queryCount == 0
-            ? Array.Empty<KeyValue>()
-            : new KeyValue[queryCount];
+            ? Array.Empty<KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>>()
+            : new KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>[queryCount];
 
         if (queryCount > 0)
         {
@@ -111,7 +111,7 @@ public static class RequestParser
                     }
                 }
 
-                queryPairs[i++] = new KeyValue(name.ToMemory(), value.ToMemory());
+                queryPairs[i++] = new KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>(name.ToMemory(), value.ToMemory());
             }
         }
 
@@ -135,7 +135,7 @@ public static class RequestParser
             headerCount++;
         }
 
-        var headers = new KeyValue[headerCount];
+        var headers = new KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>[headerCount];
 
         for (int i = 0; i < headerCount; i++)
         {
@@ -145,7 +145,7 @@ public static class RequestParser
             if (!reader.TryReadTo(out ReadOnlySequence<byte> value, (byte)'\r')) return false;
             if (!reader.TryRead(out lf) || lf != '\n') return false;
 
-            headers[i] = new KeyValue(name.ToMemory(), value.ToMemory());
+            headers[i] = new KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>(name.ToMemory(), value.ToMemory());
         }
 
         if (reader.TryPeek(out var end) && end == '\r')

@@ -2,4 +2,4 @@
 
 namespace GenHTTP.Engine.Context;
 
-public record ClientContext(RawRequest Request);
+public record ClientContext(Request Request);
