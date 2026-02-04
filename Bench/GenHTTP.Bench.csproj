@@ -1,6 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  
   <ItemGroup>
+    
     <ProjectReference Include="..\API\GenHTTP.Api.csproj" />
+    
     <ProjectReference Include="..\Engine\GenHTTP.Engine.csproj" />
+    
   </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
+  
 </Project>

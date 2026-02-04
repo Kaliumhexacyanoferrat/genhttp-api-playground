@@ -1,4 +1,6 @@
-﻿namespace GenHTTP.Api.Raw;
+﻿using System.Buffers;
+
+namespace GenHTTP.Api.Raw;
 
 public interface IRawRequest
 {
