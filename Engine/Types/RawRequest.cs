@@ -6,33 +6,34 @@ using System;
 
 public sealed class RawRequest : IRawRequest
 {
-    private readonly RawHeaderCollection _headers;
+    private readonly KeyValueList _headers, _query;
 
     public ReadOnlyMemory<byte> Method { get; private set; }
 
     public ReadOnlyMemory<byte> Path { get; private set; }
 
-    public ReadOnlyMemory<byte> Query { get; private set; }
+    public IKeyValueList Query => _query;
 
     public ReadOnlyMemory<byte> Version { get; private set; }
 
-    public IRawHeaderCollection Headers => _headers;
+    public IKeyValueList Headers => _headers;
 
     public RawRequest()
     {
-        _headers = new RawHeaderCollection();
+        _headers = new KeyValueList();
+        _query = new KeyValueList();
     }
 
     public void Apply(
         ReadOnlyMemory<byte> method, ReadOnlyMemory<byte> path,
-        ReadOnlyMemory<byte> query, ReadOnlyMemory<byte> version,
-        RawHeader[] headers)
+        KeyValue[] query, ReadOnlyMemory<byte> version,
+        KeyValue[] headers)
     {
         Method = method;
         Path = path;
-        Query = query;
         Version = version;
 
+        _query.Apply(query);
         _headers.Apply(headers);
     }
 

@@ -1,6 +1,4 @@
-﻿using System.Buffers;
-
-namespace GenHTTP.Api.Raw;
+﻿namespace GenHTTP.Api.Raw;
 
 public interface IRawRequest
 {
@@ -9,10 +7,10 @@ public interface IRawRequest
 
     ReadOnlyMemory<byte> Path { get; }
 
-    ReadOnlyMemory<byte> Query { get; }
+    IKeyValueList Query { get; }
 
     ReadOnlyMemory<byte> Version { get; }
 
-    IRawHeaderCollection Headers { get; }
+    IKeyValueList Headers { get; }
 
 }

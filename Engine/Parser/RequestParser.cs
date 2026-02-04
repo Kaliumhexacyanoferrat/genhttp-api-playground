@@ -1,5 +1,6 @@
 ﻿using System.Buffers;
 using System.IO.Pipelines;
+
 using GenHTTP.Engine.Types;
 using GenHTTP.Engine.Utils;
 
@@ -44,7 +45,6 @@ public static class RequestParser
         if (!reader.TryReadTo(out ReadOnlySequence<byte> version, (byte)'\r')) return false;
         if (!reader.TryRead(out var lf) || lf != '\n') return false;
 
-        // split path/query inline
         var path = pathAndQuery;
         var query = ReadOnlySequence<byte>.Empty;
 
@@ -56,7 +56,65 @@ public static class RequestParser
             query = pathAndQuery.Slice(pqReader.Position);
         }
 
-        // === PASS 1: count headers ===
+        int queryCount = 0;
+
+        if (!query.IsEmpty)
+        {
+            var qReader = new SequenceReader<byte>(query);
+
+            while (!qReader.End)
+            {
+                queryCount++;
+
+                if (!qReader.TryReadTo(out ReadOnlySpan<byte> _, (byte)'&'))
+                    break;
+            }
+        }
+
+        var queryPairs = queryCount == 0
+            ? Array.Empty<KeyValue>()
+            : new KeyValue[queryCount];
+
+        if (queryCount > 0)
+        {
+            var qReader = new SequenceReader<byte>(query);
+            int i = 0;
+
+            while (!qReader.End)
+            {
+                ReadOnlySequence<byte> name;
+                ReadOnlySequence<byte> value = ReadOnlySequence<byte>.Empty;
+
+                if (qReader.TryReadTo(out name, (byte)'='))
+                {
+                    if (qReader.TryReadTo(out value, (byte)'&'))
+                    {
+                        // ok
+                    }
+                    else
+                    {
+                        value = query.Slice(qReader.Position);
+                        qReader.Advance(value.Length);
+                    }
+                }
+                else
+                {
+                    // no '=' → key only
+                    if (qReader.TryReadTo(out name, (byte)'&'))
+                    {
+                        // ok
+                    }
+                    else
+                    {
+                        name = query.Slice(qReader.Position);
+                        qReader.Advance(name.Length);
+                    }
+                }
+
+                queryPairs[i++] = new KeyValue(name.ToMemory(), value.ToMemory());
+            }
+        }
+
         var headerReader = reader;
         int headerCount = 0;
 
@@ -77,10 +135,8 @@ public static class RequestParser
             headerCount++;
         }
 
-        // allocate exact backing store
-        var headers = new RawHeader[headerCount];
+        var headers = new KeyValue[headerCount];
 
-        // === PASS 2: fill headers ===
         for (int i = 0; i < headerCount; i++)
         {
             if (!reader.TryReadTo(out ReadOnlySequence<byte> name, (byte)':')) return false;
@@ -89,16 +145,15 @@ public static class RequestParser
             if (!reader.TryReadTo(out ReadOnlySequence<byte> value, (byte)'\r')) return false;
             if (!reader.TryRead(out lf) || lf != '\n') return false;
 
-            headers[i] = new RawHeader(name.ToMemory(), value.ToMemory());
+            headers[i] = new KeyValue(name.ToMemory(), value.ToMemory());
         }
 
-        // skip final CRLF
         if (reader.TryPeek(out var end) && end == '\r')
             reader.Advance(2);
 
         consumed = reader.Position;
 
-        into.Apply(method.ToMemory(), path.ToMemory(), query.ToMemory(), version.ToMemory(), headers);
+        into.Apply(method.ToMemory(), path.ToMemory(), queryPairs, version.ToMemory(), headers);
 
         return true;
     }

@@ -1,11 +1,14 @@
-﻿public readonly struct RawHeader
+﻿public readonly struct KeyValue
 {
+
     public readonly ReadOnlyMemory<byte> Name;
+
     public readonly ReadOnlyMemory<byte> Value;
 
-    public RawHeader(ReadOnlyMemory<byte> name, ReadOnlyMemory<byte> value)
+    public KeyValue(ReadOnlyMemory<byte> name, ReadOnlyMemory<byte> value)
     {
         Name = name;
         Value = value;
     }
+
 }
