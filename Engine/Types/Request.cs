@@ -6,7 +6,7 @@ namespace GenHTTP.Engine.Draft.Types;
 
 public sealed class Request : IRequest
 {
-    private readonly RawRequest _raw = new();
+    internal readonly RawRequest _raw = new();
 
     private RequestMethod? _method;
 
@@ -39,14 +39,16 @@ public sealed class Request : IRequest
         }
     }
 
-    public void Apply(
-        ReadOnlyMemory<byte> method, ReadOnlyMemory<byte> path,
-        KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>[] query, ReadOnlyMemory<byte> version,
-        KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>[] headers)
+    public void Reset()
     {
-        _raw.Apply(method, path, query, version, headers);
+        _raw.Reset();
 
         _method = null;
+    }
+
+    public void Apply()
+    {
+        _raw.Apply();
     }
 
 }

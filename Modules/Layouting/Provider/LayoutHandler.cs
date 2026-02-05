@@ -1,5 +1,5 @@
 ﻿using System.Collections.Frozen;
-using System.Runtime.CompilerServices;
+
 using GenHTTP.Api.Draft.Draft.Content;
 using GenHTTP.Api.Draft.Protocol;
 
@@ -37,7 +37,9 @@ public sealed class LayoutHandler : IHandler
 
         if (target.Current is not null)
         {
-            if (RoutedHandlers.TryGetValue(target.CurrentHash, out var handler))
+            var hash = target.Current.Value.Hash();
+
+            if (RoutedHandlers.TryGetValue(hash, out var handler))
             {
                 target.Advance();
 

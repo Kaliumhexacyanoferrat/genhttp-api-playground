@@ -24,14 +24,14 @@ public class RoutingOverhead
     // [Benchmark]
     public ValueTask<IResponse?> WithoutLayout()
     {
-        Request.Raw.Target.Reset();
+        ((Request)Request).Apply();
         return EmptyHandler.HandleAsync(Request);
     }
 
     [Benchmark]
     public ValueTask<IResponse?> WithLayout()
     {
-        Request.Raw.Target.Reset();
+        ((Request)Request).Apply();
         return LayoutHandler.HandleAsync(Request);
     }
 

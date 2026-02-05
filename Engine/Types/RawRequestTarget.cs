@@ -12,8 +12,6 @@ public sealed class RawRequestTarget : IRawRequestTarget
 
     public ReadOnlyMemory<byte>? Current { get; private set; }
 
-    public int CurrentHash { get; private set; }
-
     public void Apply(ReadOnlyMemory<byte> path)
     {
         _path = path;
@@ -32,14 +30,6 @@ public sealed class RawRequestTarget : IRawRequestTarget
         }
     }
 
-    public void Reset()
-    {
-        _offset = 0;
-
-        Current = null;
-        CurrentHash = 0;
-    }
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void MoveNext()
     {
@@ -49,8 +39,6 @@ public sealed class RawRequestTarget : IRawRequestTarget
         if (length < 2)
         {
             Current = null;
-            CurrentHash = 0;
-
             return;
         }
 
@@ -62,8 +50,6 @@ public sealed class RawRequestTarget : IRawRequestTarget
         if (_offset >= length)
         {
             Current = null;
-            CurrentHash = 0;
-
             return;
         }
 
@@ -81,8 +67,6 @@ public sealed class RawRequestTarget : IRawRequestTarget
             _offset += idx;
             Current = _path.Slice(start, idx);
         }
-
-        CurrentHash = Current.Value.Hash();
     }
 
 }

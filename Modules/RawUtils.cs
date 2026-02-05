@@ -1,7 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace GenHTTP.Api.Draft.Protocol.Raw;
+namespace GenHTTP.Modules.Draft;
 
 public static class RawUtils
 {
