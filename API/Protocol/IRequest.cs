@@ -1,6 +1,6 @@
-﻿using GenHTTP.Api.Protocol.Raw;
+﻿using GenHTTP.Api.Draft.Protocol.Raw;
 
-namespace GenHTTP.Api.Protocol;
+namespace GenHTTP.Api.Draft.Protocol;
 
 public interface IRequest
 {

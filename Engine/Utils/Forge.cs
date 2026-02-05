@@ -1,6 +1,6 @@
 ﻿using System.Buffers;
 
-namespace GenHTTP.Engine.Utils;
+namespace GenHTTP.Engine.Draft.Utils;
 
 public static class Forge
 {

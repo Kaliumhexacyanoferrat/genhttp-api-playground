@@ -1,4 +1,4 @@
-﻿namespace GenHTTP.Api.Protocol;
+﻿namespace GenHTTP.Api.Draft.Protocol;
 
 public enum RequestMethod
 {

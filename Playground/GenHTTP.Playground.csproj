@@ -7,8 +7,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\API\GenHTTP.Api.csproj" />
-      <ProjectReference Include="..\Engine\GenHTTP.Engine.csproj" />
+      <ProjectReference Include="..\API\GenHTTP.Api.Draft.csproj" />
+      <ProjectReference Include="..\Engine\GenHTTP.Engine.Draft.csproj" />
+      <ProjectReference Include="..\Modules\GenHTTP.Modules.Draft.csproj" />
     </ItemGroup>
 
 </Project>

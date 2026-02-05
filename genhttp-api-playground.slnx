@@ -1,12 +1,13 @@
 ﻿<Solution>
-    <Project Path="API\GenHTTP.Api.csproj" />
   
 
     <File Path="Directory.Build.props" />
     <File Path="LICENSE" />
     <File Path="README.md" />
+    <Project Path="API/GenHTTP.Api.Draft.csproj" />
     <Project Path="Bench/GenHTTP.Bench.csproj" />
-    <Project Path="Engine/GenHTTP.Engine.csproj" />
+    <Project Path="Engine/GenHTTP.Engine.Draft.csproj" />
+    <Project Path="Modules/GenHTTP.Modules.Draft.csproj" />
     <Project Path="Playground/GenHTTP.Playground.csproj" />
 
 </Solution>

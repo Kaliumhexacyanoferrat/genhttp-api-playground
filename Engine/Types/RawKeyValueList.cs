@@ -1,6 +1,6 @@
-﻿using GenHTTP.Api.Protocol.Raw;
+﻿using GenHTTP.Api.Draft.Protocol.Raw;
 
-namespace GenHTTP.Engine.Types;
+namespace GenHTTP.Engine.Draft.Types;
 
 public sealed class RawKeyValueList : IRawKeyValueList
 {

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>GenHTTP.Modules</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\API\GenHTTP.Api.Draft.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Layouting\" />
+  </ItemGroup>
+  
+</Project>

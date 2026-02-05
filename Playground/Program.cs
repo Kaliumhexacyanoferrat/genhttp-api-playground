@@ -1,8 +1,17 @@
-﻿using GenHTTP.Engine;
+﻿using System.Buffers;
 
-var requests = new[]
-{
-    "GET / HTTP/1.1\r\nHost: Test\r\n\r\n"u8.ToArray()
-};
+using GenHTTP.Engine.Draft.Parser;
+using GenHTTP.Engine.Draft.Types;
 
-await new ClientHandler().RunAsync(requests);
+using GenHTTP.Modules;
+using GenHTTP.Modules.Draft.Layouting;
+
+ReadOnlySequence<byte> buffer = new("GET /one/two/three/ HTTP/1.1\r\nHost: test\r\n\r\n"u8.ToArray());
+
+var request = new Request();
+
+RequestParser.TryParse(buffer, request, out _);
+
+var handler = Layout.Create().Add("/one/two/three/", new EmptyHandler()).Build();
+
+await handler.HandleAsync(request);

@@ -1,14 +1,14 @@
 ﻿using System.Buffers;
+using System.ComponentModel.Design.Serialization;
 using System.IO.Pipelines;
-
-using GenHTTP.Engine.Context;
-using GenHTTP.Engine.Parser;
-
+using GenHTTP.Api.Draft.Draft.Content;
+using GenHTTP.Engine.Draft.Context;
+using GenHTTP.Engine.Draft.Parser;
 using Microsoft.Extensions.ObjectPool;
 
-namespace GenHTTP.Engine;
+namespace GenHTTP.Engine.Draft;
 
-public class ClientHandler
+public class ClientHandler(IHandler root)
 {
     private static readonly DefaultObjectPool<ClientContext> ContextPool = new(new ClientContextPolicy(), 65536);
 
@@ -31,7 +31,7 @@ public class ClientHandler
         return Task.WhenAll(writerTask, readerTask);
     }
 
-    private static async Task HandleAsync(PipeReader reader)
+    private async Task HandleAsync(PipeReader reader)
     {
         var context = ContextPool.Get();
 
@@ -41,7 +41,9 @@ public class ClientHandler
 
             while ((consumed = await RequestParser.TryParseAsync(reader, context.Request)) != null)
             {
-                // todo: handle
+                await root.HandleAsync(context.Request);
+
+                // todo: response handling
 
                 reader.AdvanceTo(consumed.Value);
             }

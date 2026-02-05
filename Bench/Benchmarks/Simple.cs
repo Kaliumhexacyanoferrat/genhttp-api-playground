@@ -1,6 +1,7 @@
 ﻿using BenchmarkDotNet.Attributes;
 
-using GenHTTP.Engine;
+using GenHTTP.Engine.Draft;
+using GenHTTP.Modules;
 
 namespace GenHTTP.Bench.Benchmarks;
 
@@ -12,9 +13,9 @@ public class Simple
         "GET / HTTP/1.1\r\nHost: test\r\n\r\n"u8.ToArray()
     ];
 
-    private static ClientHandler _handler = new();
+    private static readonly ClientHandler Handler = new(new EmptyHandler());
 
     [Benchmark]
-    public Task BenchmarkSingleRequest() => _handler.RunAsync(Request);
+    public Task BenchmarkSingleRequest() => Handler.RunAsync(Request);
 
 }

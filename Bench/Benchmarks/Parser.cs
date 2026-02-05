@@ -2,8 +2,8 @@
 
 using BenchmarkDotNet.Attributes;
 
-using GenHTTP.Engine.Parser;
-using GenHTTP.Engine.Types;
+using GenHTTP.Engine.Draft.Parser;
+using GenHTTP.Engine.Draft.Types;
 
 namespace GenHTTP.Bench.Benchmarks;
 

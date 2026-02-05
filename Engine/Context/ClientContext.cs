@@ -1,5 +1,5 @@
-﻿using GenHTTP.Engine.Types;
+﻿using GenHTTP.Engine.Draft.Types;
 
-namespace GenHTTP.Engine.Context;
+namespace GenHTTP.Engine.Draft.Context;
 
 public record ClientContext(Request Request);

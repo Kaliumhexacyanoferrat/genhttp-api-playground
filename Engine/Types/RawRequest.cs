@@ -1,6 +1,6 @@
-﻿using GenHTTP.Api.Protocol.Raw;
+﻿using GenHTTP.Api.Draft.Protocol.Raw;
 
-namespace GenHTTP.Engine.Types;
+namespace GenHTTP.Engine.Draft.Types;
 
 using System;
 
@@ -8,9 +8,13 @@ public sealed class RawRequest : IRawRequest
 {
     private readonly RawKeyValueList _headers, _query;
 
+    private readonly RawRequestTarget _target;
+
     public ReadOnlyMemory<byte> Method { get; private set; }
 
     public ReadOnlyMemory<byte> Path { get; private set; }
+
+    public IRawRequestTarget Target => _target;
 
     public IRawKeyValueList Query => _query;
 
@@ -22,6 +26,7 @@ public sealed class RawRequest : IRawRequest
     {
         _headers = new RawKeyValueList();
         _query = new RawKeyValueList();
+        _target = new RawRequestTarget();
     }
 
     public void Apply(
@@ -35,6 +40,8 @@ public sealed class RawRequest : IRawRequest
 
         _query.Apply(query);
         _headers.Apply(headers);
+
+        _target.Apply(path);
     }
 
 }

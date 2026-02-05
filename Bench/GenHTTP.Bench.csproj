@@ -6,14 +6,17 @@
   
   <ItemGroup>
     
-    <ProjectReference Include="..\API\GenHTTP.Api.csproj" />
+    <ProjectReference Include="..\API\GenHTTP.Api.Draft.csproj" />
     
-    <ProjectReference Include="..\Engine\GenHTTP.Engine.csproj" />
+    <ProjectReference Include="..\Engine\GenHTTP.Engine.Draft.csproj" />
+    
+    <ProjectReference Include="..\Modules\GenHTTP.Modules.Draft.csproj" />
     
   </ItemGroup>
   
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageReference Include="GenHTTP.Api" Version="10.4.2" />
   </ItemGroup>
   
 </Project>

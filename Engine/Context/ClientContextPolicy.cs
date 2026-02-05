@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.ObjectPool;
 
-namespace GenHTTP.Engine.Context;
+namespace GenHTTP.Engine.Draft.Context;
 
 public class ClientContextPolicy : PooledObjectPolicy<ClientContext>
 {

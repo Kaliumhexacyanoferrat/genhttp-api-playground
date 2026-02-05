@@ -1,6 +1,7 @@
 ﻿using BenchmarkDotNet.Attributes;
 
-using GenHTTP.Engine;
+using GenHTTP.Engine.Draft;
+using GenHTTP.Modules;
 
 namespace GenHTTP.Bench.Benchmarks;
 
@@ -9,10 +10,10 @@ public class Pipelined
 {
     private static readonly byte[][] Requests = GetRequests(128);
 
-    private static ClientHandler _handler = new();
+    private static readonly ClientHandler Handler = new(new EmptyHandler());
 
     [Benchmark]
-    public Task BenchmarkPipeline() => _handler.RunAsync(Requests);
+    public Task BenchmarkPipeline() => Handler.RunAsync(Requests);
 
     private static byte[][] GetRequests(int count)
     {

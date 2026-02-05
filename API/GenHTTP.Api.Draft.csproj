@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>GenHTTP.Api</RootNamespace>
+  </PropertyGroup>
+</Project>

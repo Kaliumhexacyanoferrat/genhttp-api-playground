@@ -1,10 +1,9 @@
 ﻿using System.Buffers;
 using System.IO.Pipelines;
+using GenHTTP.Engine.Draft.Types;
+using GenHTTP.Engine.Draft.Utils;
 
-using GenHTTP.Engine.Types;
-using GenHTTP.Engine.Utils;
-
-namespace GenHTTP.Engine.Parser;
+namespace GenHTTP.Engine.Draft.Parser;
 
 public static class RequestParser
 {

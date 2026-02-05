@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace GenHTTP.Engine.Utils;
+namespace GenHTTP.Engine.Draft.Utils;
 
 public static class AsciiComparer
 {

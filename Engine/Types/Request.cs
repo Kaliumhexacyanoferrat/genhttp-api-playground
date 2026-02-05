@@ -1,9 +1,8 @@
-﻿using GenHTTP.Api.Protocol;
-using GenHTTP.Api.Protocol.Raw;
+﻿using GenHTTP.Api.Draft.Protocol;
+using GenHTTP.Api.Draft.Protocol.Raw;
+using GenHTTP.Engine.Draft.Utils;
 
-using GenHTTP.Engine.Utils;
-
-namespace GenHTTP.Engine.Types;
+namespace GenHTTP.Engine.Draft.Types;
 
 public sealed class Request : IRequest
 {

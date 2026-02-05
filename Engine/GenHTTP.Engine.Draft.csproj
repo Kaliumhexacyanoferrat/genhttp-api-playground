@@ -1,7 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <RootNamespace>GenHTTP.Engine</RootNamespace>
+  </PropertyGroup>
+
   <ItemGroup>
-    <ProjectReference Include="..\API\GenHTTP.Api.csproj" />
+    <ProjectReference Include="..\API\GenHTTP.Api.Draft.csproj" />
   </ItemGroup>
   
   <ItemGroup>
