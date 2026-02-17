@@ -33,7 +33,7 @@ public sealed class LayoutHandler : IHandler
 
     public ValueTask<IResponse?> HandleAsync(IRequest request)
     {
-        var target = request.Raw.Target;
+        var target = request.Raw.Header.Target;
 
         if (target.Current is not null)
         {
