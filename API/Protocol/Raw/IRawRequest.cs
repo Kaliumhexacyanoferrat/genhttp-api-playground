@@ -15,4 +15,6 @@ public interface IRawRequest
 
     IRawKeyValueList Headers { get; }
 
+    IRawRequestBody? Body { get; }
+
 }
