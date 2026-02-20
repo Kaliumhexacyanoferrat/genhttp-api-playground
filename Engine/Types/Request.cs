@@ -1,16 +1,21 @@
 ﻿using GenHTTP.Api.Draft.Protocol;
 using GenHTTP.Api.Draft.Protocol.Raw;
 using GenHTTP.Engine.Draft.Utils;
+using Glyph11.Protocol;
 
 namespace GenHTTP.Engine.Draft.Types;
 
 public sealed class Request : IRequest
 {
-    internal readonly RawRequest _raw = new();
+    private readonly RawRequest _raw = new();
 
     private RequestMethod? _method;
 
     public IRawRequest Raw => _raw;
+
+    public IRequestBody? Body { get; }
+
+    internal BinaryRequest Source => _raw.Source;
 
     public RequestMethod Method
     {
@@ -18,7 +23,7 @@ public sealed class Request : IRequest
         {
             if (_method == null)
             {
-                var m = _raw.Method.Span;
+                var m = _raw.Header.Method.Span;
 
                 _method = m.Length switch
                 {
@@ -37,13 +42,6 @@ public sealed class Request : IRequest
 
             return _method.Value;
         }
-    }
-
-    public void Reset()
-    {
-        _raw.Reset();
-
-        _method = null;
     }
 
     public void Apply()
