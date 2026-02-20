@@ -1,25 +1,14 @@
 ﻿using GenHTTP.Api.Draft.Protocol.Raw;
 
-using Glyph11.ProprietaryCollections;
+using Glyph11.Protocol;
 
 namespace GenHTTP.Engine.Draft.Types;
 
-public sealed class RawKeyValueList : IRawKeyValueList, IKeyValueList
+public sealed class RawKeyValueList(KeyValueList source) : IRawKeyValueList
 {
-    private readonly List<KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>> _headers = [];
 
-    public int Count => _headers.Count;
+    public int Count => source.Count;
 
-    public KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>> this[int index] => _headers[index];
-
-    public void Add(ReadOnlyMemory<byte> key, ReadOnlyMemory<byte> value)
-    {
-        _headers.Add(new KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>>(key, value));
-    }
-
-    public void Clear()
-    {
-        _headers.Clear();
-    }
+    public KeyValuePair<ReadOnlyMemory<byte>, ReadOnlyMemory<byte>> this[int index] => source[index];
 
 }

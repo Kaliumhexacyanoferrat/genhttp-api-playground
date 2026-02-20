@@ -1,6 +1,4 @@
 ﻿using GenHTTP.Api.Draft.Draft.Content;
-using GenHTTP.Api.Draft.Protocol.Raw;
-
 using GenHTTP.Modules.Draft.Layouting.Provider;
 
 namespace GenHTTP.Modules.Draft.Layouting;

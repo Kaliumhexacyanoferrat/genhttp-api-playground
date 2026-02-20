@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-using GenHTTP.Api.Draft.Draft.Content;
+﻿using GenHTTP.Api.Draft.Draft.Content;
 using GenHTTP.Api.Draft.Protocol;
 
 namespace GenHTTP.Modules;

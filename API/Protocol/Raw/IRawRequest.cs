@@ -1,18 +1,23 @@
 ﻿namespace GenHTTP.Api.Draft.Protocol.Raw;
 
+
 public interface IRawRequest
 {
 
-    ReadOnlyMemory<byte> Method { get; }
+    IRawRequestHeader Header { get;}
 
-    ReadOnlyMemory<byte> Path { get; }
+    IRawRequestBody? GetBody(HeaderAccess headerAccess, BodyAccess bodyAccess);
 
-    IRawRequestTarget Target { get; }
+}
 
-    IRawKeyValueList Query { get; }
+public enum HeaderAccess
+{
+    Retain,
+    Release
+}
 
-    ReadOnlyMemory<byte> Version { get; }
-
-    IRawKeyValueList Headers { get; }
-
+public enum BodyAccess
+{
+    Direct,
+    Buffered
 }

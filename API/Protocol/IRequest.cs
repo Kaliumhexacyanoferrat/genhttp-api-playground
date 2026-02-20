@@ -9,4 +9,6 @@ public interface IRequest
 
     RequestMethod Method { get; }
 
+    IRequestBody? Body { get; }
+
 }
