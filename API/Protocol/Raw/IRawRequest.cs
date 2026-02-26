@@ -7,6 +7,8 @@ public interface IRawRequest
     IRawRequestHeader Header { get;}
 
     IRawRequestBody? GetBody(HeaderAccess headerAccess, BodyAccess bodyAccess);
+    
+    // todo: wrap body (e.g. content decoding)
 
 }
 
