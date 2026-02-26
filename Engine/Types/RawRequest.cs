@@ -1,5 +1,4 @@
 ﻿using GenHTTP.Api.Draft.Protocol.Raw;
-
 using Glyph11.Protocol;
 
 namespace GenHTTP.Engine.Draft.Types;
@@ -9,7 +8,7 @@ using System;
 public sealed class RawRequest : IRawRequest
 {
     private bool _bodyObtained;
-    
+
     private readonly RawRequestHeader _header;
 
     private IRawRequestHeader? _retainedHeader;
@@ -18,17 +17,17 @@ public sealed class RawRequest : IRawRequest
     {
         get
         {
-            if (_bodyObtained)
+            if (!_bodyObtained)
             {
-                if (_retainedHeader == null)
-                {
-                    throw new InvalidOperationException("Header information can not longer be accessed");
-                }
-
-                return _retainedHeader;
+                return _header;
             }
 
-            return _header;
+            if (_retainedHeader == null)
+            {
+                throw new InvalidOperationException("Header information can no longer be accessed");
+            }
+
+            return _retainedHeader;
         }
     }
 
@@ -50,9 +49,9 @@ public sealed class RawRequest : IRawRequest
 
         if (headerAccess == HeaderAccess.Retain)
         {
-            
+            _retainedHeader = new RetainedRequestHeader(_header);
         }
-        
+
         _bodyObtained = true;
     }
 
@@ -63,5 +62,4 @@ public sealed class RawRequest : IRawRequest
         _bodyObtained = false;
         _retainedHeader = null;
     }
-
 }

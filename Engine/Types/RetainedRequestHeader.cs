@@ -29,7 +29,8 @@ public class RetainedRequestHeader : IRawRequestHeader
 
         Target = target;
         
-        
+        Query = new RetainedKeyValueList(source.Query);
+        Headers = new RetainedKeyValueList(source.Headers);
     }
 
 }
