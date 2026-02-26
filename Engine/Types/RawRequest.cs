@@ -40,7 +40,7 @@ public sealed class RawRequest : IRawRequest
         _header = new(this);
     }
 
-    public IRawRequestBody? GetBody(HeaderAccess headerAccess, BodyAccess bodyAccess)
+    public IRawRequestBody? GetBody(HeaderAccess headerAccess)
     {
         if (_bodyObtained)
         {
@@ -62,4 +62,5 @@ public sealed class RawRequest : IRawRequest
         _bodyObtained = false;
         _retainedHeader = null;
     }
+    
 }

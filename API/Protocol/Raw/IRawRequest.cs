@@ -6,7 +6,7 @@ public interface IRawRequest
 
     IRawRequestHeader Header { get;}
 
-    IRawRequestBody? GetBody(HeaderAccess headerAccess, BodyAccess bodyAccess);
+    IRawRequestBody? GetBody(HeaderAccess headerAccess);
     
     // todo: wrap body (e.g. content decoding)
 
@@ -16,10 +16,4 @@ public enum HeaderAccess
 {
     Retain,
     Release
-}
-
-public enum BodyAccess
-{
-    Direct,
-    Buffered
 }
