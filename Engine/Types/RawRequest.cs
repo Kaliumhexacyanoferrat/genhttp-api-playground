@@ -53,6 +53,9 @@ public sealed class RawRequest : IRawRequest
         }
 
         _bodyObtained = true;
+
+        // todo
+        return null;
     }
 
     public void Apply()

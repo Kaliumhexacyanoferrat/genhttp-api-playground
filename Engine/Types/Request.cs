@@ -9,6 +9,10 @@ public sealed class Request : IRequest
 {
     private readonly RawRequest _raw = new();
 
+    private readonly Response _response = new();
+
+    private bool _resetRequired = true;
+
     private RequestMethod? _method;
 
     public IRawRequest Raw => _raw;
@@ -47,6 +51,26 @@ public sealed class Request : IRequest
     public void Apply()
     {
         _raw.Apply();
+    }
+
+    public void Reset()
+    {
+        _response.Reset();
+        _resetRequired = true;
+    }
+    
+    public IResponse Respond()
+    {
+        if (!_resetRequired)
+        {
+            _response.Reset();
+        }
+        else
+        {
+            _resetRequired = false;
+        }
+        
+        return _response;
     }
 
 }

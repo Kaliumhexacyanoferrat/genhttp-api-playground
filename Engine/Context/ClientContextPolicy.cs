@@ -9,6 +9,8 @@ public class ClientContextPolicy : PooledObjectPolicy<ClientContext>
 
     public override bool Return(ClientContext obj)
     {
+        obj.Reset();
+        
         return true;
     }
 

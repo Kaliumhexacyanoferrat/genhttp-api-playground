@@ -34,6 +34,8 @@ public class ClientHandler(IHandler root)
 
     private async Task HandleAsync(PipeReader reader)
     {
+        var sink = new Sink();
+        
         var context = ContextPool.Get();
 
         try
@@ -42,10 +44,22 @@ public class ClientHandler(IHandler root)
 
             while ((consumed = await RequestParser.TryParseAsync(reader, context.Request)) != null)
             {
-                await root.HandleAsync(context.Request);
+                var response = await root.HandleAsync(context.Request);
 
-                // todo: response handling
+                if (response != null)
+                {
+                    // todo: write headers etc etc
 
+                    var content = response.Raw.Content;
+
+                    if (content != null)
+                    {
+                        await content.WriteAsync(sink);
+                        
+                        sink.Reset();
+                    }
+                }
+                
                 reader.AdvanceTo(consumed.Value);
             }
 

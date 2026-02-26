@@ -11,4 +11,6 @@ public interface IRequest
 
     IRequestBody? Body { get; }
 
+    IResponse Respond();
+
 }
