@@ -17,6 +17,8 @@ public class Text
     [Benchmark]
     public async ValueTask BenchmarkSimpleResponse()
     {
+        _request.Apply();
+        
         var response = await _text.HandleAsync(_request);
 
         var content = response?.Raw.Content;
@@ -27,6 +29,8 @@ public class Text
             
             _sink.Reset();
         }
+        
+        _request.Reset();
     }
 
 }
